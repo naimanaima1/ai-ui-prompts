@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feature accordion with timer bars</title>
+    <style>
+        :root {
+            --bg: #ffffff;
+            --text-active: #1d1d1f;
+            --text-muted: #86868b;
+            --accent: #0071e3;
+            --timer-duration: 6s;
+            --ease-apple: cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: var(--bg);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+
+
+        .accordion-container {
+            width: 100%;
+            max-width: 480px;
+            padding: 20px;
+        }
+
+
+        .item {
+            cursor: pointer;
+            padding: 24px 0;
+            border-bottom: 1px solid #f2f2f2;
+            overflow: hidden;
+        }
+
+
+        .title {
+            font-size: 20px;
+            font-weight: 600;
+            margin: 0;
+            color: var(--text-muted);
+            transition: color 0.6s var(--ease-apple);
+        }
+
+
+        /* Content Expansion Logic */
+        .content-wrapper {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.8s var(--ease-apple);
+        }
+
+
+        .description {
+            overflow: hidden;
+            font-size: 16px;
+            line-height: 1.5;
+            color: #424245;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.6s var(--ease-apple), transform 0.6s var(--ease-apple);
+        }
+
+
+        /* Progress Bar */
+        .progress-track {
+            width: 100%;
+            height: 2px;
+            background: #e5e5e7;
+            margin-top: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+
+
+        .progress-fill {
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 100%;
+            background: var(--text-active);
+            transform: scaleX(0);
+            transform-origin: left;
+        }
+
+
+        /* Active State */
+        .item.active .title {
+            color: var(--text-active);
+        }
+
+
+        .item.active .content-wrapper {
+            grid-template-rows: 1fr;
+        }
+
+
+        .item.active .description {
+            opacity: 1;
+            transform: translateY(0);
+            transition-delay: 0.2s;
+            padding-top: 12px;
+        }
+
+
+        .item.active .progress-fill {
+            animation: fillBar var(--timer-duration) linear forwards;
+        }
+
+
+        .item:focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 4px;
+        }
+
+
+        @media (prefers-reduced-motion: reduce) {
+            .content-wrapper, .description, .title { transition: none; }
+        }
+
+
+        @keyframes fillBar {
+            from { transform: scaleX(0); }
+            to { transform: scaleX(1); }
+        }
+    </style>
+</head>
+<body>
+
+
+<div class="accordion-container" id="accordion">
+    <div class="item active" data-index="0" role="button" tabindex="0" aria-expanded="true">
+        <h3 class="title">Design with intent</h3>
+        <div class="content-wrapper">
+            <div class="description">
+                Every movement is calculated. We prioritize clarity over decoration, ensuring the interface feels responsive and alive.
+            </div>
+        </div>
+        <div class="progress-track"><div class="progress-fill"></div></div>
+    </div>
+
+
+    <div class="item" data-index="1" role="button" tabindex="0" aria-expanded="false">
+        <h3 class="title">Motion is meaning</h3>
+        <div class="content-wrapper">
+            <div class="description">
+                Animations aren't just for show. They guide the eye and provide context for where the user is within the experience.
+            </div>
+        </div>
+        <div class="progress-track"><div class="progress-fill"></div></div>
+    </div>
+
+
+    <div class="item" data-index="2" role="button" tabindex="0" aria-expanded="false">
+        <h3 class="title">Seamless flow</h3>
+        <div class="content-wrapper">
+            <div class="description">
+                The transition between states should be so smooth that it becomes invisible to the user.
+            </div>
+        </div>
+        <div class="progress-track"><div class="progress-fill"></div></div>
+    </div>
+
+
+    <div class="item" data-index="3" role="button" tabindex="0" aria-expanded="false">
+        <h3 class="title">Refined detail</h3>
+        <div class="content-wrapper">
+            <div class="description">
+                High-end design is found in the final 10%. The subtle colors and precise timing make all the difference.
+            </div>
+        </div>
+        <div class="progress-track"><div class="progress-fill"></div></div>
+    </div>
+</div>
+
+
+<script>
+    const accordion = document.getElementById('accordion');
+    const items = document.querySelectorAll('.item');
+    const duration = 6000;
+    let autoRotate;
+
+
+    function activateItem(index) {
+        items.forEach(item => {
+            item.classList.remove('active');
+            item.setAttribute('aria-expanded', 'false');
+        });
+        // Force a reflow so the bar restarts even when the same item is clicked again
+        void items[index].offsetWidth;
+        items[index].classList.add('active');
+        items[index].setAttribute('aria-expanded', 'true');
+        
+        // Reset the timer
+        clearTimeout(autoRotate);
+        autoRotate = setTimeout(() => {
+            let next = (index + 1) % items.length;
+            activateItem(next);
+        }, duration);
+    }
+
+
+    items.forEach((item, i) => {
+        item.addEventListener('click', () => {
+            activateItem(i);
+        });
+        item.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                activateItem(i);
+            }
+        });
+    });
+
+
+    // Start initial timer
+    activateItem(0);
+</script>
+
+
+</body>
+</html>
