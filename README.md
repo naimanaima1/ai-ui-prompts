@@ -37,3 +37,7 @@ To see the accordion without any tools, download [`index.html`](components/featu
 - A short screen recording of each component in the README.
 
 Made by [naimanaima1](https://github.com/naimanaima1). Related: [ux-copy-mcp](https://github.com/naimanaima1/ux-copy-mcp) checks the words on these components.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
