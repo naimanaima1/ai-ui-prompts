@@ -2,6 +2,8 @@
 
 An auto-rotating accordion: four items, one open at a time, each with a thin bar that fills over 6 seconds before the next item opens. Clicking an item opens it and restarts the timer.
 
+![The accordion opening item by item as each timer bar fills (timer sped up for the GIF)](demo.gif)
+
 - **Demo:** open [`index.html`](index.html) in a browser. No build step.
 - **Works with:** any AI coding tool (Claude, Cursor, v0, Lovable). Paste a prompt below.
 

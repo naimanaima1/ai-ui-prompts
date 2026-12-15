@@ -2,6 +2,8 @@
 
 **ai-ui-prompts is a set of tested prompts, with working code where it helps, for building polished, animated UI with AI coding tools.**
 
+![The feature accordion: each item opens in turn while a thin timer bar fills underneath](components/feature-accordion/demo.gif)
+
 Most AI-made UI looks the same because the prompts are vague. These prompts name the exact easing curve, timing, layout trick and fallback, so Claude, Cursor, v0 or Lovable builds the component right on the first try. Where a first prompt fell short, the folder keeps both versions and says what changed and why, so you can learn the pattern, not just copy it.
 
 ## What's here
